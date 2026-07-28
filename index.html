@@ -1,0 +1,450 @@
+
+<title>Sales Call SOP Walkthrough — Justin &amp; Alan (Mino / Content Academy)</title>
+<style>
+  :root {
+    --bg: #090908;
+    --surface: #111110;
+    --surface-2: #1a1916;
+    --accent: #e2cfa8;
+    --accent-soft: #f0e4c8;
+    --accent-dim: rgba(226,207,168,.07);
+    --accent-border: rgba(226,207,168,.14);
+    --text: #f0ece4;
+    --text-muted: #8a8475;
+    --text-faint: #3e3b30;
+    --border: #201f18;
+    --check: #7dcf95;
+    --check-dim: rgba(125,207,149,.08);
+    --mono: 'SF Mono','Fira Code','Consolas',monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #faf8f2; --surface: #f0ece0; --surface-2: #e4dece;
+      --accent: #8a6d3a; --accent-soft: #6b5228;
+      --accent-dim: rgba(138,109,58,.07); --accent-border: rgba(138,109,58,.2);
+      --text: #1a1914; --text-muted: #6a6450; --text-faint: #c0b898;
+      --border: #ddd8c8; --check: #2a7a45; --check-dim: rgba(42,122,69,.07);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#090908;--surface:#111110;--surface-2:#1a1916;
+    --accent:#e2cfa8;--accent-soft:#f0e4c8;
+    --accent-dim:rgba(226,207,168,.07);--accent-border:rgba(226,207,168,.14);
+    --text:#f0ece4;--text-muted:#8a8475;--text-faint:#3e3b30;
+    --border:#201f18;--check:#7dcf95;--check-dim:rgba(125,207,149,.08);
+  }
+  :root[data-theme="light"] {
+    --bg:#faf8f2;--surface:#f0ece0;--surface-2:#e4dece;
+    --accent:#8a6d3a;--accent-soft:#6b5228;
+    --accent-dim:rgba(138,109,58,.07);--accent-border:rgba(138,109,58,.2);
+    --text:#1a1914;--text-muted:#6a6450;--text-faint:#c0b898;
+    --border:#ddd8c8;--check:#2a7a45;--check-dim:rgba(42,122,69,.07);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{font-size:16px;scroll-behavior:smooth;}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:-apple-system,'Segoe UI',system-ui,sans-serif;
+    font-size:.9375rem;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .doc-header{
+    max-width:760px;margin:0 auto;
+    padding:3rem 2rem 2.5rem;
+    border-bottom:1px solid var(--border);
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:.6rem;
+    letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:.875rem;
+  }
+  .doc-title{
+    font-size:1.75rem;font-weight:700;
+    letter-spacing:-.03em;line-height:1.2;
+    color:var(--text);margin-bottom:.25rem;
+  }
+  .doc-sub{color:var(--text-muted);font-size:.9375rem;margin-top:.25rem;}
+  .meta-row{
+    display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.125rem;
+  }
+  .meta-chip{
+    display:flex;align-items:center;gap:.4rem;
+    font-family:var(--mono);font-size:.6875rem;
+    color:var(--text-muted);background:var(--surface);
+    border:1px solid var(--border);border-radius:2px;padding:.25rem .625rem;
+  }
+  .meta-chip-dot{
+    width:4px;height:4px;border-radius:50%;
+    background:var(--accent);flex-shrink:0;
+  }
+
+  main{max-width:760px;margin:0 auto;padding:0 2rem 5rem;}
+
+  .section{padding:2.25rem 0 1.75rem;border-bottom:1px solid var(--border);}
+  .section:last-child{border-bottom:none;}
+  .sec-eyebrow{
+    font-family:var(--mono);font-size:.6rem;
+    letter-spacing:.12em;text-transform:uppercase;
+    color:var(--text-faint);margin-bottom:.75rem;
+  }
+  .sec-title{
+    font-size:1.0625rem;font-weight:650;
+    color:var(--text);letter-spacing:-.015em;margin-bottom:1.25rem;
+  }
+
+  /* Snapshot cards */
+  .snap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
+  .snap-card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:3px;overflow:hidden;
+  }
+  .snap-head{
+    padding:.5rem .75rem;background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+    font-family:var(--mono);font-size:.575rem;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-faint);
+  }
+  .snap-val{
+    padding:.625rem .75rem;font-size:.875rem;color:var(--text-muted);
+    line-height:1.5;
+  }
+  .snap-val strong{color:var(--text);font-weight:600;}
+
+  /* Video embed */
+  .video-wrap{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:6px;overflow:hidden;
+  }
+  .video-wrap iframe{width:100%;aspect-ratio:16/9;display:block;border:none;}
+  .video-meta{padding:.75rem 1rem;font-size:.75rem;color:var(--text-muted);border-top:1px solid var(--border);}
+
+  /* Moments */
+  .moment{
+    margin-bottom:.625rem;
+    border:1px solid var(--border);border-radius:3px;overflow:hidden;
+  }
+  .moment-head{
+    display:flex;align-items:flex-start;gap:.875rem;
+    padding:.9375rem 1.125rem;background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .moment-num{
+    font-family:var(--mono);font-size:.625rem;
+    letter-spacing:.08em;color:var(--accent);opacity:.55;
+    flex-shrink:0;margin-top:.15rem;min-width:1.5rem;
+  }
+  .moment-title{
+    font-size:.9375rem;font-weight:650;
+    color:var(--text);letter-spacing:-.01em;line-height:1.3;
+  }
+  .moment-body{
+    padding:.9375rem 1.125rem;background:var(--surface);
+  }
+  .moment-p{
+    font-size:.875rem;color:var(--text-muted);
+    line-height:1.65;margin-bottom:.625rem;
+  }
+  .moment-p:last-child{margin-bottom:0;}
+  .moment-p strong{color:var(--text);font-weight:600;}
+
+  .quote-block{
+    margin:.75rem 0;padding:.75rem 1rem;
+    background:var(--accent-dim);border-left:2px solid var(--accent);
+    border-radius:0 2px 2px 0;
+    font-size:.875rem;color:var(--accent-soft);
+    line-height:1.6;font-style:italic;
+  }
+  .quote-attr{
+    font-family:var(--mono);font-size:.575rem;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--text-faint);margin-top:.35rem;font-style:normal;
+  }
+
+  .callout{
+    padding:.75rem 1rem;
+    background:var(--accent-dim);border:1px solid var(--accent-border);
+    border-radius:2px;font-size:.875rem;color:var(--text-muted);line-height:1.6;
+    margin-top:.875rem;
+  }
+  .callout strong{color:var(--accent-soft);}
+
+  /* Action items */
+  .action-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+  .action-item{
+    display:flex;align-items:flex-start;gap:.75rem;
+    padding:.75rem .875rem;
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:3px;font-size:.875rem;color:var(--text-muted);line-height:1.5;
+  }
+  .action-owner{
+    font-family:var(--mono);font-size:.6rem;
+    letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);opacity:.7;flex-shrink:0;
+    margin-top:.15rem;min-width:3.5rem;
+  }
+
+  .doc-footer{
+    max-width:760px;margin:0 auto;
+    padding:1.5rem 2rem;border-top:1px solid var(--border);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;
+    font-family:var(--mono);font-size:.575rem;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);
+  }
+
+  @media(max-width:600px){
+    .doc-header,main{padding-left:1.25rem;padding-right:1.25rem;}
+    .doc-title{font-size:1.4rem;}
+    .snap-grid,.action-grid{grid-template-columns:1fr;}
+  }
+</style>
+
+<div class="doc-header">
+  <div class="eyebrow">Sales.io — Team Training / SOP Walkthrough</div>
+  <h1 class="doc-title">Sales Call SOP Walkthrough</h1>
+  <div class="doc-sub">JJ walks Justin and Alan through the Sales.io sales process — for the Mino / Content Academy engagement</div>
+  <div class="meta-row">
+    <div class="meta-chip"><div class="meta-chip-dot"></div>~34 min</div>
+    <div class="meta-chip"><div class="meta-chip-dot"></div>New client team onboarding</div>
+    <div class="meta-chip"><div class="meta-chip-dot"></div>Cognitive dissonance framework</div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Session recording -->
+  <div class="section">
+    <div class="sec-eyebrow">Recording</div>
+    <h2 class="sec-title">Session video</h2>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/sJS_7vuvGkg" title="Sales Call SOP Walkthrough — Justin &amp; Alan" allowfullscreen loading="lazy"></iframe>
+      <div class="video-meta">Recorded session</div>
+    </div>
+  </div>
+
+  <!-- Snapshot -->
+  <div class="section">
+    <div class="sec-eyebrow">Context</div>
+    <h2 class="sec-title">What this session is</h2>
+    <div class="snap-grid">
+      <div class="snap-card">
+        <div class="snap-head">Who's on it</div>
+        <div class="snap-val">JJ walking <strong>Justin and Alan</strong> (working with a client named Mino on a content-coaching offer, "Content Academy") through the full Sales.io sales call SOP, step by step, so their closers can run it consistently.</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-head">Core lesson</div>
+        <div class="snap-val">Discovery isn't about collecting facts — it's about creating <strong>cognitive dissonance</strong>: the gap between who someone believes they are and what the evidence says, which creates the urgency to buy.</div>
+      </div>
+      <div class="snap-card">
+        <div class="snap-head">Reference example</div>
+        <div class="snap-val">Eli Berry, a 20-year-old closer on the Stamar/Amazon FBA offer doing $30K/month in commissions, held up as proof the framework works regardless of age or how "sophisticated" the buyer is.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Framework walkthrough -->
+  <div class="section">
+    <div class="sec-eyebrow">Framework Walkthrough</div>
+    <h2 class="sec-title">The call, step by step</h2>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">01</div>
+        <div class="moment-title">State management — respect first, likability later</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">Most reps come in trying to make the prospect like them. But the prospect is doing the same thing back — gauging whether the rep is worth respecting and liking, in that order. Come in too high-energy and it reads as a salesy performance; too low and it feels cold. The target is composed and neutral.</div>
+        <div class="quote-block">
+          "Hey Justin, what's going on man? How you doing? ... Where are you calling from? Colorado? Nice. Well, really good to meet you. I know you booked a call to talk about content today — you still have the 45 minutes?"
+          <div class="quote-attr">JJ Hernandez — example opener</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">02</div>
+        <div class="moment-title">Pre-call video gating — behavior compliance starts before the call</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">Prospects are required to watch a pre-call video before the call happens. If they show up having skipped it, don't run the call anyway — send them to finish it first. This isn't really about the video's content; it's about establishing that they follow direction from the start.</div>
+        <div class="quote-block">
+          "If we say watch the video and they don't, they already broke a behavior that we need them to follow. It's bad behavior from the jump."
+          <div class="quote-attr">JJ Hernandez</div>
+        </div>
+        <div class="callout">
+          <strong>Why it matters beyond compliance:</strong> warmth comes from time spent consuming content — someone who's watched two hours of long-form video is warmer than someone who's seen ten short clips, even from the same person. The video also does free objection-handling before the call ever starts.
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">03</div>
+        <div class="moment-title">Follow-up messaging — make automation feel personal</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">Automated confirmation messages (via AscendBlue) should sound like they're coming directly from the founder/creator, not a generic bot blast. JJ's own show rate went from 43% to 90% after switching to this style — voice-note-style, first-person, referencing something specific and current ("just finished recording content").</div>
+        <div class="quote-block">
+          "Just finished the webinar — what's going on? I'm super excited you booked the call. You'll be hopping on with my right-hand guy, Justin. He'll walk you through absolutely everything..."
+          <div class="quote-attr">Example pre-call message script</div>
+        </div>
+        <div class="callout">
+          <strong>Common mistake to avoid:</strong> generic "guys" messaging sent to a single person, or captions burned into a video clearly meant for a different audience — both instantly break the illusion of a personal message and read as low-effort.
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">04</div>
+        <div class="moment-title">Current reality — get rooted in clarity before diagnosing</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">Before naming the problem, get a full picture of what the prospect is currently doing. The goal isn't just information — it's clarity, since indecision comes from a lack of clarity. The clearer the picture, the easier the eventual decision.</div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">05</div>
+        <div class="moment-title">Problem awareness — go deeper, not lateral</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">The instinct is to ask a series of different surface-level questions (lateral). The correct move is to take one answer and drill straight down into it, level after level, until the real belief underneath surfaces.</div>
+        <div class="quote-block">
+          "What's been your biggest struggle with content right now?" → "It's hard to know what the right thing to post is." → "When you say 'right thing,' what do you mean by that?" → "Why do you think it's so confusing?" → "Who do you resonate with the most?" → "What's stopping you from just committing to that advice?"
+          <div class="quote-attr">Example depth chain</div>
+        </div>
+        <div class="callout">
+          <strong>Why this builds authority:</strong> the quality of the question is what earns respect — not what the rep says about themselves. A prospect thinking "damn, he really thought about that question" does more than any credential-dropping ever could.
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">06</div>
+        <div class="moment-title">Solution awareness — understand how they're deciding, not just what</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">When a prospect says they're deciding between a few options, the goal is to understand the belief driving that indecision — not just log that they're comparing options. Beliefs drive identity, and identity drives action. Challenging the belief is the actual lever, not challenging the action or the surface-level plan.</div>
+        <div class="quote-block">
+          "Belief dictates identity, which dictates action. We're trying to understand their beliefs throughout this whole process, and embedding our belief — that we're the best solution — into theirs."
+          <div class="quote-attr">JJ Hernandez</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">07</div>
+        <div class="moment-title">Future pacing — skip it when the goal is already clear</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">With more sophisticated buyers who already know what they want, heavy future-pacing ("what's the goal, how much money") can feel amateurish and actually reduce credibility. Future pacing is only necessary when the prospect's own picture of their future is genuinely unclear or ambiguous — otherwise, skip straight past it.</div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">08</div>
+        <div class="moment-title">Cognitive dissonance — the real mechanism behind the close</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">The core concept underneath the entire call: cognitive dissonance is the gap between a person's identity ("I'm a great content creator") and the evidence that contradicts it (no consistent results, one viral video, no real strategy). Surfacing that gap through discovery — not through directly confronting them — creates real anxiety and tension. The rep who created that tension is also positioned as the one who can resolve it.</div>
+        <div class="quote-block">
+          "You think you're a great content creator, but the evidence says you had one viral video and no idea what you're doing. That gap creates anxiety — they need someone to save them, which is you. You created the tension, but you're also the savior from it."
+          <div class="quote-attr">JJ Hernandez</div>
+        </div>
+        <div class="callout">
+          <strong>Why identity is the real product:</strong> the purchase itself is the identity acquisition — buying the program is how they resolve the dissonance and become the person they already believed they were. This is why challenging beliefs, not actions, is the throughline of the entire call.
+        </div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">09</div>
+        <div class="moment-title">Emotions vs. logic — people buy on emotion, justify with logic</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">Decisions are made emotionally first and rationalized logically afterward — the same mechanism behind any emotionally-driven behavior (breakup → drinking, graduation → celebrating). Creating real emotional tension in discovery is what drives someone to act — the logical justification comes after, not before.</div>
+      </div>
+    </div>
+
+    <div class="moment">
+      <div class="moment-head">
+        <div class="moment-num">10</div>
+        <div class="moment-title">Don't burn warm leads</div>
+      </div>
+      <div class="moment-body">
+        <div class="moment-p">These are warm leads — the content creator (Mino) already did the hard work of building trust before the call ever happens. Reps don't need to "flex sales muscles," create artificial urgency, or run heavy objection handling on people who are already primed to buy. Over-selling a warm lead is a self-inflicted wound.</div>
+        <div class="quote-block">
+          "These leads are warm, guys. You will do yourself a disservice by burning these people. Understand that — Mino did all the hard work already."
+          <div class="quote-attr">JJ Hernandez</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Admin / next steps -->
+  <div class="section">
+    <div class="sec-eyebrow">Operational Wrap-Up</div>
+    <h2 class="sec-title">What was set up on this call</h2>
+    <div class="moment">
+      <div class="moment-body">
+        <div class="moment-p"><strong>Hiring / talent:</strong> JJ offered the Sales.io talent directory (in beta, 50-100 closers going live within 24 hours) as a hiring option instead of bringing on a specific candidate (Mari) with unclear loyalty/motivation risk — flagged as a sales management and emotional-risk consideration, not just a skills question.</div>
+        <div class="moment-p"><strong>Handbook:</strong> a full combined handbook (setter handbook, ICP doc, etc.) will be delivered as a working v1 draft, then iterated with Justin's feedback before being finalized into a standalone HTML doc.</div>
+        <div class="moment-p"><strong>Cadence:</strong> recurring 1-on-1 set for Mondays at 12pm ET (JJ's other 1-on-1 is also Monday), 30 minutes by default with room to extend as needed. First team meeting targeted for Friday or Monday, to be confirmed once everyone's email is collected for the invite.</div>
+        <div class="moment-p"><strong>Communication:</strong> Slack as the primary channel (JJ available near 24/7), with an openness to move to Discord if that's the team's preference.</div>
+        <div class="moment-p"><strong>Reference calls:</strong> JJ offered to send 2-3 of Eli Berry's real sales calls so Justin and Alan can see the framework run live by a closer who executes it well.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action items -->
+  <div class="section">
+    <div class="sec-eyebrow">Next Steps</div>
+    <h2 class="sec-title">Action items</h2>
+    <div class="action-grid">
+      <div class="action-item">
+        <div class="action-owner">JJ</div>
+        Send 2-3 of Eli Berry's recorded calls to Justin and Alan for review
+      </div>
+      <div class="action-item">
+        <div class="action-owner">JJ</div>
+        Send this session's recording once processed
+      </div>
+      <div class="action-item">
+        <div class="action-owner">JJ</div>
+        Build v1 of the combined handbook (setter handbook, ICP doc, etc.)
+      </div>
+      <div class="action-item">
+        <div class="action-owner">Justin/Alan</div>
+        Complete and return the intake form, then text JJ once done
+      </div>
+      <div class="action-item">
+        <div class="action-owner">Justin/Alan</div>
+        Confirm Friday or Monday for the first full team meeting
+      </div>
+      <div class="action-item">
+        <div class="action-owner">Justin/Alan</div>
+        Send Discord invite if that becomes the preferred channel over Slack
+      </div>
+      <div class="action-item">
+        <div class="action-owner">Justin/Alan</div>
+        Review the Sales.io talent directory as a hiring option instead of Mari
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="doc-footer">
+  <span>Sales.io — Internal Training Recap</span>
+  <span>Justin &amp; Alan &middot; Sales Call SOP Walkthrough</span>
+</footer>
